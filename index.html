@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO-CORP LAB - Science Education Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Auth Modal -->
+    <div class="auth-modal-overlay" id="authModalOverlay"></div>
+    <div class="auth-modal" id="authModal">
+        <div class="auth-modal-header">
+            <button class="auth-modal-close" id="authModalClose">✕</button>
+            <div class="auth-modal-title">Sign In</div>
+            <div class="auth-modal-subtitle">to NEO-CORP LAB</div>
+        </div>
+
+        <div class="auth-modal-body">
+            <!-- Login Form -->
+            <div id="authLoginForm">
+                <div class="error-msg" id="authError"></div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="authLoginEmail" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="authLoginPassword" placeholder="••••••••" required>
+                </div>
+
+                <button type="button" class="btn-submit" id="loginSubmitBtn">Sign In</button>
+
+                <div class="form-toggle">
+                    Don't have an account? <a href="#" id="toggleSignup">Create one</a>
+                </div>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="authSignupForm" style="display: none;">
+                <div class="error-msg" id="authError2"></div>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="authSignupName" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="authSignupEmail" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="authSignupPassword" placeholder="Create a password" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="authSignupPassword2" placeholder="Confirm password" required>
+                </div>
+
+                <button type="button" class="btn-submit" id="signupSubmitBtn">Create Account</button>
+
+                <div class="form-toggle">
+                    Already have an account? <a href="#" id="toggleLogin">Sign in</a>
+                </div>
+            </div>
+
+            <!-- User Profile -->
+            <div class="user-profile" id="authUserProfile">
+                <div class="user-avatar" id="authUserAvatar">👤</div>
+                <div class="user-name" id="authUserName">User Name</div>
+                <div class="user-email" id="authUserEmail">user@example.com</div>
+                <button type="button" class="btn-logout" id="authLogoutBtn">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+            <div class="menu-label">MENU</div>
+        </div>
+        <div class="logo">NEO-CORP LAB</div>
+        <div class="nav-right">
+            <button class="btn-sign-in" id="authNavBtn">Sign In</button>
+        </div>
+    </nav>
+
+    <!-- Side Menu Panel -->
+    <div class="side-menu-overlay"></div>
+    <aside class="side-menu">
+        <div class="side-menu-content">
+            <h3>Subjects</h3>
+            <ul>
+                <li><a href="#biology">🧬 Biology</a></li>
+                <li><a href="#chemistry">⚗️ Chemistry</a></li>
+                <li><a href="#physics">🚀 Physics</a></li>
+                <li><a href="#environmental">🌿 Environmental Science</a></li>
+                <li><a href="#engineering">🏗️ Engineering</a></li>
+                <li><a href="#datascience">📊 Data Science</a></li>
+            </ul>
+            <h3>Library</h3>
+            <ul>
+                <li><a href="#simulations">🎓 All Simulations</a></li>
+                <li><a href="#practicals">🔬 Virtual Practicals</a></li>
+                <li><a href="#lectures">📚 Interactive Lectures</a></li>
+                <li><a href="#experiments">🧪 Experiments</a></li>
+                <li><a href="#resources">📖 Learning Resources</a></li>
+                <li><a href="#collections">⭐ Featured Collections</a></li>
+            </ul>
+            <h3>Community</h3>
+            <ul>
+                <li><a href="#educators">👨‍🏫 For Educators</a></li>
+                <li><a href="#students">👨‍🎓 For Students</a></li>
+                <li><a href="#discussions">💬 Discussions</a></li>
+                <li><a href="#contribute">🤝 Contribute Content</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Close Button Container -->
+    <div class="close-btn-container">
+        <button class="menu-close-btn" title="Close menu">✕</button>
+    </div>
+
+    <div class="main-content">
+        <!-- Loading Screen -->
+        <div class="loading-screen" id="loadingScreen">
+            <img src="logo.png" alt="NEO-CORP LAB Logo" class="loading-logo">  
+        </div>
+
+        <!-- Hero -->
+        <section class="hero">
+            <h1>Science Education Made Accessible</h1>
+            <p>Join a global community of educators and learners exploring cutting-edge science through interactive simulations and collaborative learning</p>
+            <button class="cta-button">Get Started Free</button>
+        </section>
+                <!-- Quick Links -->
+
+        <!-- Featured Simulations Section (LabXchange Style) -->
+        <section class="simulations-section">
+                        <div class="quick-links-container">
+                <a href="#news" class="quick-link-card">
+                    <span class="quick-link-icon">📰</span>
+                    <h3>Latest News</h3>
+                    <p>Recent publications and lab updates</p>
+                </a>
+                <a href="#publications" class="quick-link-card">
+                    <span class="quick-link-icon">📚</span>
+                    <h3>Publications</h3>
+                    <p>Our research outputs</p>
+                </a>
+                <a href="https://drive.google.com/file/d/1r6vq1q7llBCzw2wDvo3c6n37WvGhX-pz/view" class="quick-link-card" target="_blank">
+                    <span class="quick-link-icon">👥</span>
+                    <h3>Join Us</h3>
+                    <p>Get our app</p>
+                </a>
+                <a href="#contact" class="quick-link-card">
+                    <span class="quick-link-icon">✉️</span>
+                    <h3>Contact</h3>
+                    <p>Get in touch</p>
+                </a>
+            </div>
+
+            <div class="simulations-container">
+                <div class="simulations-header">
+                    <h2></h2>
+                    <p></p>
+                </div>
+
+                <!-- Horizontal Scrolling Cards -->
+                <div class="simulations-carousel">
+                    <div class="simulation-card" data-category="diagnostic">
+  <div class="card-image">🧬</div>
+  <div class="card-content">
+    <span class="card-tag">MOLECULAR DIAGNOSTICS</span>
+    <h3>PCR & RT-PCR Analysis</h3>
+    <p>
+      Learn how PCR and RT-PCR are used to detect infectious diseases, genetic mutations,
+      and viral loads. Includes cycle threshold interpretation and clinical relevance.
+    </p>
+  </div>
+</div>
+
+<div class="simulation-card" data-category="diagnostic">
+  <div class="card-image">🧪</div>
+  <div class="card-content">
+    <span class="card-tag">CLINICAL BIOCHEMISTRY</span>
+    <h3>Blood Chemistry Panel</h3>
+    <p>
+      Understand glucose, urea, creatinine, liver enzymes, and electrolytes.
+      Learn how abnormal values guide medical diagnosis.
+    </p>
+  </div>
+</div>
+
+<div class="simulation-card" data-category="diagnostic">
+  <div class="card-image">🔬</div>
+  <div class="card-content">
+    <span class="card-tag">HEMATOLOGY</span>
+    <h3>Complete Blood Count (CBC)</h3>
+    <p>
+      Analyze red cells, white cells, platelets, and hemoglobin.
+      Interpret CBC results for anemia, infection, and immune disorders.
+    </p>
+  </div>
+</div>
+
+<div class="simulation-card" data-category="diagnostic">
+  <div class="card-image">🦠</div>
+  <div class="card-content">
+    <span class="card-tag">MICROBIOLOGY</span>
+    <h3>Bacterial Culture & Antibiogram</h3>
+    <p>
+      Learn pathogen isolation, culture interpretation,
+      and antibiotic susceptibility testing used in hospitals.
+    </p>
+  </div>
+</div>
+
+<div class="simulation-card" data-category="diagnostic">
+  <div class="card-image">🧫</div>
+  <div class="card-content">
+    <span class="card-tag">IMMUNOLOGY</span>
+    <h3>ELISA & Rapid Tests</h3>
+    <p>
+      Understand antigen-antibody reactions and how ELISA and rapid tests
+      are used for HIV, hepatitis, and hormonal assays.
+    </p>
+  </div>
+</div>
+
+<div class="simulation-card" data-category="diagnostic">
+  <div class="card-image">📊</div>
+  <div class="card-content">
+    <span class="card-tag">LAB QUALITY</span>
+    <h3>Quality Control & Accreditation</h3>
+    <p>
+      Learn internal QC, external QC, ISO 15189 principles,
+      and how diagnostic labs ensure accurate and reliable results.
+    </p>
+  </div>
+</div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features-section">
+            <h2 class="section-title">Why Choose NEO-CORP LAB?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Free & Forever</h3>
+                    <p>100% free access to 300+ interactive simulations. No ads, no hidden costs, completely open educational resource</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧪</div>
+                    <h3>Safe Virtual Labs</h3>
+                    <p>Risk-free environment to experiment and learn from mistakes. No equipment damage, no safety hazards, unlimited attempts</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Immediate Feedback</h3>
+                    <p>Students get instant feedback on their actions and outcomes. Learn at your own pace with no judgment or time pressure</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Global Community</h3>
+                    <p>Connect with educators and learners worldwide. Share resources, collaborate on research, and build knowledge together</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <h3>Accessible Everywhere</h3>
+                    <p>Works on Chromebooks, laptops, and tablets. No special software needed, 13+ languages supported for global reach</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Research-Based Design</h3>
+                    <p>Created by Harvard scientists and educators. Evidence-based approach to enhance learning outcomes and scientific thinking</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources -->
+        <section class="resources-section">
+            <h2 class="section-title">Explore Our Library</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h3>🧬 Biotechnology</h3>
+                    <p>Fundamental concepts and lab techniques essential to biotechnology including DNA extraction, PCR, gel electrophoresis, and protein analysis</p>
+                    <a href="#">Explore Biotechnology →</a>
+                </div>
+                <div class="resource-card">
+                    <h3>🔬 Biology Labs</h3>
+                    <p>Interactive simulations covering molecular biology, genetics, cell biology, physiology, evolution, and scientific investigation methods</p>
+                    <a href="#">Explore Biology →</a>
+                </div>
+                <div class="resource-card">
+                    <h3>⚗️ Chemistry Labs</h3>
+                    <p>Virtual chemistry experiments on equilibrium, titration, reactions, stoichiometry, and solubility with customizable parameters</p>
+                    <a href="#">Explore Chemistry →</a>
+                </div>
+                <div class="resource-card">
+                    <h3>🌍 Environmental Science</h3>
+                    <p>Climate change modeling, ecosystem dynamics, biodiversity conservation, and sustainable development simulations</p>
+                    <a href="#">Explore Environmental →</a>
+                </div>
+                <div class="resource-card">
+                    <h3>📚 Educational Resources</h3>
+                    <p>Interactive lectures, learning guides, assessment tools, and curriculum materials to complement virtual lab simulations</p>
+                    <a href="#">Explore Resources →</a>
+                </div>
+            </div>
+        </section>
+        <section class="sponsors-row">
+  <h2 class="section-title">Our Partners & Sponsors</h2>
+  <div class="sponsors-logos">
+    <img src="Orange_logo.svg.png" alt="Sponsor 1" href:"https://www.orange.com/en/home" target="_blank" >
+    
+    <img src="images.png" alt="Sponsor 2" href:"https://www.forsa.ma/" target="_blank">
+
+
+  </div>
+</section>
+
+
+        <!-- Logo Partners Section -->
+<section class="partners-section">
+  <h2 class="section-title">Created & Operated By</h2>
+
+  <div class="partners-layout">
+    
+    <!-- Main Sponsor Logo -->
+    <div class="partner-logo-wrapper">
+      <img src="logo.png" alt="NEO-CORP LAB Logo" class="partner-logo">
+    </div>
+        <div class="map-title">
+            <h3>Our Location</h3>
+        </div>
+
+    <!-- Mini Map Rectangle -->
+    <div class="mini-map-box">
+      <iframe
+        src="https://www.google.com/maps?q=Agadir%20Morocco&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Your NEO-CORP LAB</h4>
+                    <ul>
+                        <li><a href="#">Dashboard</a></li>
+                        <li><a href="#">Library</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Classes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="https://pogosense.github.io/-/" target="_blank">Terms of Service</a></li>
+                        <li><a href="#">Privacy Notice</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <ul class="social-links">
+                        <li><a href="#" class="social-icon" title="Facebook">f</a></li>
+                        <li><a href="#" class="social-icon" title="Twitter">𝕏</a></li>
+                        <li><a href="#" class="social-icon" title="Instagram">📷</a></li>
+                        <li><a href="#" class="social-icon" title="LinkedIn">in</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025/2026 NEO-CORP LAB. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
